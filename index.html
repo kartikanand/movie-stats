@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>movie-stats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>movie-stats</h1>
+  <p>Find your most-watched genres, actors and directors.</p>
+
+  <form id="form">
+    <label>OMDb API key <input type="password" id="key" required></label>
+    <label><span>CSV with <code>Name</code> and <code>Year</code> columns</span>
+      <input type="file" id="file" accept=".csv,text/csv" required></label>
+    <button id="run">Analyze</button>
+  </form>
+  <p><a href="https://www.omdbapi.com/apikey.aspx">Get a free key</a></p>
+
+  <p id="status" role="status"></p>
+  <div id="results"></div>
+
+  <script src="stats.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
