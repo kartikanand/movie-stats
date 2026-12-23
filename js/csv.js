@@ -1,5 +1,5 @@
 // Parse CSV text into objects keyed by the header row. Handles quoted fields.
-function parseCsv(text) {
+export function parseCsv(text) {
   const rows = [];
   let row = [];
   let field = '';
@@ -34,21 +34,8 @@ function parseCsv(text) {
     .map((r) => Object.fromEntries(header.map((name, i) => [name.trim(), r[i] ?? ''])));
 }
 
-// Punctuation is stripped because it often gets a better title match.
-function cleanName(name) {
-  return name.replace(/[^\s\p{L}\p{N}]+/gu, '').trim();
-}
-
-// Return every item that ties for the highest count across the movies.
-function topItems(movies, key) {
-  const counts = new Map();
-  for (const movie of movies) {
-    for (const item of (movie[key] || '').split(', ')) {
-      const value = item.trim();
-      if (value && value !== 'N/A') counts.set(value, (counts.get(value) || 0) + 1);
-    }
-  }
-  const count = Math.max(0, ...counts.values());
-  const items = [...counts].filter(([, n]) => n === count).map(([item]) => item);
-  return { count, items };
+export function toCsv(movies) {
+  // a leading quote stops spreadsheets running a title as a formula
+  const quote = (value) => `"${String(value).replace(/^[=+@-]/, "'$&").replaceAll('"', '""')}"`;
+  return ['Name,Year', ...movies.map((m) => `${quote(m.Title)},${quote(m.Year)}`)].join('\n') + '\n';
 }

@@ -3,25 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>movie-stats</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>movie-stats: your taste in films</title>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <h1>movie-stats</h1>
-  <p>Find your most-watched genres, actors and directors.</p>
+  <main class="page">
+    <header class="marquee">
+      <h1>Movie Stats</h1>
+      <p>What do you actually watch? · <a href="https://github.com/kartikanand/movie-stats">GitHub</a></p>
+    </header>
 
-  <form id="form">
-    <label>OMDb API key <input type="password" id="key" required></label>
-    <label><span>CSV with <code>Name</code> and <code>Year</code> columns</span>
-      <input type="file" id="file" accept=".csv,text/csv" required></label>
-    <button id="run">Analyze</button>
-  </form>
-  <p><a href="https://www.omdbapi.com/apikey.aspx">Get a free key</a></p>
+    <section class="key" aria-label="OMDb API key">
+      <label for="key">OMDb API key</label>
+      <input type="password" id="key" autocomplete="off" placeholder="Paste your key">
+      <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">Get a free one</a>
+      <small>Kept only until you close or reload the page.</small>
+    </section>
 
-  <p id="status" role="status"></p>
-  <div id="results"></div>
+    <section class="search">
+      <label for="query">Add a movie you've watched</label>
+      <input type="search" id="query" role="combobox" aria-expanded="false" aria-controls="suggestions"
+             aria-autocomplete="list" autocomplete="off" placeholder="Start typing a title…">
+      <ul id="suggestions" role="listbox" hidden></ul>
+      <div class="actions">
+        <button type="button" id="import" class="plain">Import CSV</button>
+        <button type="button" id="export" class="plain" disabled>Export CSV</button>
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
 
-  <script src="stats.js"></script>
-  <script src="app.js"></script>
+    <div id="empty" class="empty">
+      <p>Your list is empty. Search for a title, or import a CSV with <code>Name</code> and <code>Year</code> columns.</p>
+    </div>
+
+    <div id="content" class="content" hidden>
+      <section>
+        <h2>Watched <span id="count"></span></h2>
+        <ul id="movies" class="movies"></ul>
+      </section>
+      <section id="stats" aria-label="Statistics"></section>
+    </div>
+  </main>
+
+  <template id="suggestion-template">
+    <li role="option"><img alt=""><span class="title"></span><span class="year"></span></li>
+  </template>
+  <template id="movie-template">
+    <li class="ticket">
+      <img alt="">
+      <div><strong class="title"></strong><span class="meta"></span></div>
+      <button type="button" class="remove">✕</button>
+    </li>
+  </template>
 </body>
 </html>
