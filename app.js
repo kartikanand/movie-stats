@@ -1,13 +1,4 @@
 const $ = (id) => document.getElementById(id);
-const KEY_NAME = 'movie-stats:omdb-key';
-
-$('key').value = localStorage.getItem(KEY_NAME) || '';
-$('forget').hidden = !$('key').value;
-$('forget').addEventListener('click', () => {
-  localStorage.removeItem(KEY_NAME);
-  $('key').value = '';
-  $('forget').hidden = true;
-});
 
 async function lookUp(row, key) {
   const params = new URLSearchParams({ t: cleanName(row.Name), y: row.Year.trim(), apikey: key });
@@ -49,9 +40,6 @@ $('form').addEventListener('submit', async (event) => {
     for (const [i, row] of rows.entries()) {
       $('status').textContent = `Looking up ${i + 1} of ${rows.length}...`;
       const movie = await lookUp(row, $('key').value.trim());
-      // saved only once OMDb has accepted it
-      localStorage.setItem(KEY_NAME, $('key').value.trim());
-      $('forget').hidden = false;
       if (movie) movies.push(movie);
       else missing.push(row.Name);
     }

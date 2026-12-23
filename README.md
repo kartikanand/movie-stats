@@ -15,4 +15,4 @@ Name,Year
 Inception,2010
 ```
 
-Once OMDb accepts the key, it is saved in your browser's `localStorage` and filled in on your next visit. **Forget saved key** removes it. The key is sent only to OMDb. If several items tie for the highest count, all of them are listed.
+The key is sent only to OMDb and is not stored by the app. If several items tie for the highest count, all of them are listed.
