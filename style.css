@@ -1,0 +1,4 @@
+:root { color-scheme: light dark; }
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 40rem; padding: 0 1rem; }
+form { display: grid; gap: 1rem; justify-items: start; }
+label { display: grid; gap: 0.25rem; }
