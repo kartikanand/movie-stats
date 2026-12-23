@@ -2,7 +2,9 @@
 
 Upload a CSV of movies you've watched and see your most-watched genres, actors and directors, looked up on [OMDb](https://www.omdbapi.com/). Plain HTML, CSS and JavaScript, with no dependencies and no build step.
 
-## Run
+**Demo:** https://kartikanand.github.io/movie-stats/
+
+## Run locally
 
 ```sh
 python3 -m http.server
